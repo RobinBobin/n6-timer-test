@@ -1,64 +1,46 @@
-# Set the minimum version of CMake that can be used
 cmake_minimum_required(VERSION 3.20)
 
-# Enable compile command to ease indexing with e.g. clangd
-set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
-set(CMAKE_C_COMPILER_FORCED TRUE)
-set(CMAKE_CXX_COMPILER_FORCED TRUE)
+message(STATUS "👋 ${CMAKE_COMMAND} ${CMAKE_VERSION}")
 
-# Set target definition variables required by the toolchain file
-include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/target.cmake)
+set(TOOLCHAIN_PREFIX  arm-none-eabi-)
 
-# Set the toolchain file for cross-compilation
-include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/gcc-arm-none-eabi.cmake)
+set(CMAKE_ASM_COMPILER              ${TOOLCHAIN_PREFIX}gcc)
+set(CMAKE_EXPORT_COMPILE_COMMANDS   TRUE)
+set(CMAKE_OBJCOPY                   ${TOOLCHAIN_PREFIX}objcopy)
+set(CMAKE_SIZE                      ${TOOLCHAIN_PREFIX}size)
+set(CMAKE_SYSTEM_NAME               Generic)
+set(CMAKE_SYSTEM_PROCESSOR          arm)
 
-# Project definition
-project(mighty-camera)
+project(mighty-camera LANGUAGES ASM)
 
-# Enable CMake support for ASM and C/CPP languages
-enable_language(C CXX ASM)
-
-set(PROJECT_NAME mighty-camera)
-
-# Create an executable object type
 add_executable(${PROJECT_NAME})
 
-# Include additional CMake files for flags, components, and files
-include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/flags.cmake)
-include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/components.cmake)
-include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/files.cmake)
+set_property(DIRECTORY APPEND PROPERTY ADDITIONAL_CLEAN_FILES "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.map")
 
-# Add sources to executable/library
-target_sources(${PROJECT_NAME} PRIVATE
-  # User defined sources
-)
+set_target_properties(${PROJECT_NAME} PROPERTIES SUFFIX ".elf")
 
-# Add include directories
-target_include_directories(${PROJECT_NAME} PRIVATE
-  # User defined include directories
-)
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
-# Compiler options
-target_compile_options(${PROJECT_NAME} PRIVATE
-  # User defined compiler options
-)
+include(compile-options)
+include(link-options)
 
-# Add additional defined symbols
 target_compile_definitions(${PROJECT_NAME} PRIVATE
-  # Add additional defined symbols here
+  $<$<CONFIG:Debug>: 
+    DEBUG
+  >
 )
 
-# Linker options
-target_link_options(${PROJECT_NAME} PRIVATE 
-  # User defined linker options
+target_include_directories(${PROJECT_NAME} PRIVATE
+  "${CMAKE_CURRENT_SOURCE_DIR}/include"
 )
 
-# Add additional linker search directories
-target_link_directories(${PROJECT_NAME} PRIVATE
-  # Add additional linker search directories here
+file(
+  GLOB_RECURSE
+  ASM_SOURCES
+  RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}
+  "src/*.S"
 )
 
-# Add additional linker libraries
-target_link_libraries(${PROJECT_NAME} PRIVATE
-  # Add additional linker libraries here
-)
+list(FILTER ASM_SOURCES EXCLUDE REGEX "src/.*/inc/.*")
+
+target_sources(${PROJECT_NAME} PRIVATE ${ASM_SOURCES})

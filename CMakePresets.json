@@ -1,35 +1,35 @@
 {
-  "version": 3,
-  "configurePresets": [
-    {
-      "name": "default",
-      "hidden": true,
-      "generator": "Ninja",
-      "binaryDir": "${sourceDir}/build/${presetName}"
-    },
-    {
-      "name": "Debug",
-      "inherits": "default",
-      "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Debug"
-      }
-    },
-    {
-      "name": "Release",
-      "inherits": "default",
-      "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release"
-      }
-    }
-  ],
   "buildPresets": [
     {
-      "name": "Debug",
-      "configurePreset": "Debug"
+      "configurePreset": "Debug",
+      "name": "Debug"
     },
     {
-      "name": "Release",
-      "configurePreset": "Release"
+      "configurePreset": "Release",
+      "name": "Release"
     }
-  ]
+  ],
+  "configurePresets": [
+    {
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "generator": "Ninja",
+      "hidden": true,
+      "name": "default"
+    },
+    {
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      },
+      "inherits": "default",
+      "name": "Debug"
+    },
+    {
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      },
+      "inherits": "default",
+      "name": "Release"
+    }
+  ],
+  "version": 3
 }

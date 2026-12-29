@@ -1,28 +1,4 @@
-/**
- ******************************************************************************
- * @brief     STM32N657xx device vector table for GCC toolchain.
- *            This module performs:
- *                - Set the initial SP
- *                - Set the initial PC == Reset_Handler,
- *                - Set the vector table entries with the exceptions ISR address
- *                - Branches to main in the C library (which eventually
- *                  calls main()).
- ******************************************************************************
- * @attention
- *
- * Copyright (c) 2026 STMicroelectronics.
- * All rights reserved.
- *
- * This software is licensed under terms that can be found in the LICENSE file
- * in the root directory of this software component.
- * If no LICENSE file comes with this software, it is provided AS-IS.
- *
- ******************************************************************************
- */
-
 .syntax unified
-.arch armv8.1-m.main
-.fpu softvfp
 .thumb
 
 .global g_pfnVectors
@@ -90,9 +66,6 @@ LoopFillZerobss:
   cmp r2, r4
   bcc FillZerobss
 
-/* Call static constructors */
-  bl __libc_init_array
-
   mov r0, 0x10
   push {r0}
 
@@ -101,9 +74,6 @@ LoopFillZerobss:
 
   pop {r0}
   pop {r1}
-
-/* Call the application's entry point.*/
-  bl main
 
 LoopForever:
   b LoopForever
