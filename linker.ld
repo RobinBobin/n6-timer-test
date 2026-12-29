@@ -231,10 +231,20 @@ SECTIONS
   /* Remove information from the compiler libraries */
   /DISCARD/ :
   {
-    libc.a:* ( * )
-    libm.a:* ( * )
-    libgcc.a:* ( * )
+    *(.igot.plt)
+    *(.iplt)
+    *(.rel.iplt)
+    *(.v4_bx)
+    *(.vfp11_veneer)
   }
 
   .ARM.attributes 0 : { *(.ARM.attributes) }
+
+  .debug_abbrev 0: { *(.debug_abbrev) }
+  .debug_aranges 0: { *(.debug_aranges) }
+  .debug_info 0: { *(.debug_info) }
+  .debug_line 0: { *(.debug_line) }
+  .debug_line_str 0: { *(.debug_line_str) }
+  .debug_rnglists 0: { *(.debug_rnglists) }
+  .debug_str 0: { *(.debug_str) }
 }

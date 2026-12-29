@@ -7,6 +7,7 @@ target_link_options(${PROJECT_NAME} PRIVATE
   -Wl,--cref
   -Wl,--fatal-warnings
   -Wl,--gc-sections
+  -Wl,--orphan-handling=error
   -Wl,--print-memory-usage
   -nostdlib
 )
