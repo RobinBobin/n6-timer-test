@@ -2,8 +2,6 @@ include(arch-flags)
 
 set(COMPILE_OPTIONS
   ${ARCH_FLAGS}
-  -MMD
-  -MP
   -Wa,--fatal-warnings
   -Wa,--warn
   -Wall
