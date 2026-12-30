@@ -1,5 +1,5 @@
 .syntax unified
 
 .section .vector-table, "a"
-  .word 0
+  .word STACK_START
   .word Reset_Handler

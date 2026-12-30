@@ -4,8 +4,9 @@ INCLUDE constants.ld
 
 MEMORY
 {
-  ISR           (rx)  : ORIGIN = ISR_ORIGIN,  LENGTH = ISR_LENGTH
-  VECTOR_TABLE  (r)   : ORIGIN = VT_ORIGIN,   LENGTH = VT_LENGTH
+  ISR           (rx)  : ORIGIN = ISR_ORIGIN,    LENGTH = ISR_LENGTH
+  RESET         (rx)  : ORIGIN = RESET_ORIGIN,  LENGTH = RESET_LENGTH
+  VECTOR_TABLE  (r)   : ORIGIN = VT_ORIGIN,     LENGTH = VT_LENGTH
 }
 
 SECTIONS {
@@ -21,6 +22,10 @@ SECTIONS {
   .isr : ALIGN(4) {
     *(.isr)
   } > ISR
+
+  .reset : ALIGN(4) {
+    *(.reset)
+  } > RESET
 
   .vector-table : ALIGN(4) {
     VECTOR_TABLE_ADDRESS = .;

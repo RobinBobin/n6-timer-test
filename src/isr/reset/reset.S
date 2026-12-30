@@ -7,7 +7,7 @@
 @ #include "macros.s"
 @ #include "variables.S"
 
-.section .isr, "ax"
+.section .reset, "ax"
 .thumb_func
 Reset_Handler:
   @ #include "./inc/init.S"
