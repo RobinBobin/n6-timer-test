@@ -4,13 +4,13 @@
 
 @ #include "constants.h"
 @ #include "registers.h"
-@ #include "macros.s"
+#include "macros.s"
 @ #include "variables.S"
 
 .section .reset, "ax"
 .thumb_func
 Reset_Handler:
-  @ #include "./inc/init.S"
+  #include "./inc/init.S"
 
   @ Reset SysTick current value
   @ mov   r1,   0
