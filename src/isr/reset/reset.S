@@ -3,7 +3,7 @@
 .global Reset_Handler
 
 @ #include "constants.h"
-@ #include "registers.h"
+#include "registers.h"
 #include "macros.s"
 @ #include "variables.S"
 
