@@ -1,0 +1,2 @@
+#define MODIFY_BITS(INITIAL_VALUE, RESET, SET) \
+  (((INITIAL_VALUE) & ~(RESET)) | (SET))
