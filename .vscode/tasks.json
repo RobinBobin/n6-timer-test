@@ -1,0 +1,15 @@
+{
+  "tasks": [
+    {
+      "command": "${workspaceFolder}/scripts/flash.sh",
+      "args": ["${command:cmake.launchTargetPath}"],
+      "group": {
+        "isDefault": true,
+        "kind": "build"
+      },
+      "label": "FSBL: Sign + Flash",
+      "type": "shell"
+    }
+  ],
+  "version": "2.0.0"
+}
